@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "676662601891",
+    "project_id": "sp-dialer",
+    "storage_bucket": "sp-dialer.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:676662601891:android:abc4d0ae4a65a5554b3716",
+        "android_client_info": {
+          "package_name": "com.sp.dialer"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "676662601891-8as21ldogrck8vigl930ds09giv2f1o7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyByhy2TaDmaBe66FIjYZx2mTJ68q_J-Yno"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "676662601891-8as21ldogrck8vigl930ds09giv2f1o7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
