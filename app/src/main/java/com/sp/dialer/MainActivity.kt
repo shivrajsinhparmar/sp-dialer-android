@@ -11,6 +11,8 @@ import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.PowerManager
 import android.provider.Settings
 import android.text.InputFilter
@@ -25,6 +27,8 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.FirebaseTooManyRequestsException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreException
@@ -188,10 +192,32 @@ class MainActivity : Activity() {
         if (user != null) {
             claim(user.uid)
         } else {
-            auth.signInAnonymously()
-                .addOnSuccessListener { result -> claim(result.user!!.uid) }
-                .addOnFailureListener { fail("Could not sign in. In Firebase, turn on Anonymous sign-in.") }
+            signInWithRetry(1, { uid -> claim(uid) }) { e ->
+                val msg = when (e) {
+                    is FirebaseNetworkException ->
+                        "No internet connection. Check Wi-Fi or mobile data and try again."
+                    is FirebaseTooManyRequestsException ->
+                        "Too many tries from this network. Wait a few minutes and try again."
+                    else -> "Could not sign in: " + (e.message ?: e.javaClass.simpleName)
+                }
+                fail(msg)
+            }
         }
+    }
+
+    // Signing in can fail for a moment (weak network). Try up to 3 times before giving up.
+    private fun signInWithRetry(attempt: Int, onOk: (String) -> Unit, onFail: (Exception) -> Unit) {
+        FirebaseAuth.getInstance().signInAnonymously()
+            .addOnSuccessListener { result -> onOk(result.user!!.uid) }
+            .addOnFailureListener { e ->
+                if (attempt < 3 && e !is FirebaseTooManyRequestsException) {
+                    Handler(Looper.getMainLooper()).postDelayed(
+                        { signInWithRetry(attempt + 1, onOk, onFail) }, 1500
+                    )
+                } else {
+                    onFail(e)
+                }
+            }
     }
 
     /* ---------- screen 2: connected ---------- */

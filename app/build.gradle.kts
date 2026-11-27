@@ -12,13 +12,28 @@ android {
         applicationId = "com.sp.dialer"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
+    }
+
+    // Same signing key on every build, so a new APK installs over the old app
+    // (keeps the phone connected, no uninstall needed).
+    signingConfigs {
+        create("fixed") {
+            storeFile = file("spdialer.keystore")
+            storePassword = "spdialer123"
+            keyAlias = "spdialer"
+            keyPassword = "spdialer123"
+        }
     }
 
     buildTypes {
+        getByName("debug") {
+            signingConfig = signingConfigs.getByName("fixed")
+        }
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("fixed")
         }
     }
     compileOptions {
