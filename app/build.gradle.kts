@@ -12,8 +12,8 @@ android {
         applicationId = "com.sp.dialer"
         minSdk = 26
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 6
+        versionName = "3.0"
     }
 
     // Same signing key on every build, so a new APK installs over the old app
